@@ -7,9 +7,13 @@ import Features from "@/components/landing/Features";
 import HowItWorks from "@/components/landing/HowItWorks";
 import PrivacyPledge from "@/components/landing/PrivacyPledge";
 import CTA from "@/components/landing/CTA";
+import AuthErrorBanner from "@/components/ui/AuthErrorBanner";
 import { NAV_LINKS, APP_NAME } from "@/lib/constants";
+import { useAuth } from "@/lib/auth-context";
 
 export default function Home() {
+  const { user, signIn, isLoading } = useAuth();
+
   // Scroll-reveal via Intersection Observer
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -30,6 +34,9 @@ export default function Home() {
 
   return (
     <>
+      {/* ── Auth Error Banner ──────────────────────── */}
+      <AuthErrorBanner />
+
       {/* ── Navigation ────────────────────────────── */}
       <nav className="fixed top-0 left-0 right-0 z-40 bg-background/60 backdrop-blur-xl border-b border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -56,15 +63,31 @@ export default function Home() {
             ))}
           </div>
 
-          {/* CTA */}
-          <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-accent to-accent-orange text-white text-sm font-semibold btn-glow transition-all"
-            id="nav-cta"
-          >
-            <span className="hidden sm:inline">Get Started</span>
-            <span className="sm:hidden">Start</span>
-          </Link>
+          {/* CTA / User */}
+          {user ? (
+            <Link
+              href="/dashboard"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-accent to-accent-orange text-white text-sm font-semibold btn-glow transition-all"
+              id="nav-cta"
+            >
+              <img
+                src={user.picture}
+                alt=""
+                className="w-5 h-5 rounded-full"
+              />
+              <span className="hidden sm:inline">Dashboard</span>
+            </Link>
+          ) : (
+            <button
+              onClick={signIn}
+              disabled={isLoading}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-accent to-accent-orange text-white text-sm font-semibold btn-glow transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+              id="nav-cta"
+            >
+              <span className="hidden sm:inline">Get Started</span>
+              <span className="sm:hidden">Start</span>
+            </button>
+          )}
         </div>
       </nav>
 
