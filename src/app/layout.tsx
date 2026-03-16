@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Providers from "@/components/Providers";
+import NavHeader from "@/components/ui/NavHeader";
 import "./globals.css";
 
 const inter = Inter({
@@ -43,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         {/* Content Security Policy — restrict connections to Google only */}
         <meta
@@ -51,8 +52,11 @@ export default function RootLayout({
           content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.googleapis.com https://accounts.google.com; img-src 'self' data: https://*.googleusercontent.com; frame-src https://accounts.google.com;"
         />
       </head>
-      <body className={`${inter.variable} antialiased noise-overlay`}>
-        <Providers>{children}</Providers>
+      <body className={`${inter.variable} antialiased noise-overlay`} suppressHydrationWarning>
+        <Providers>
+          <NavHeader />
+          {children}
+        </Providers>
       </body>
     </html>
   );

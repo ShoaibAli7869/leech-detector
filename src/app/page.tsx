@@ -8,12 +8,8 @@ import HowItWorks from "@/components/landing/HowItWorks";
 import PrivacyPledge from "@/components/landing/PrivacyPledge";
 import CTA from "@/components/landing/CTA";
 import AuthErrorBanner from "@/components/ui/AuthErrorBanner";
-import { NAV_LINKS, APP_NAME } from "@/lib/constants";
-import { useAuth } from "@/lib/auth-context";
 
 export default function Home() {
-  const { user, signIn, isLoading } = useAuth();
-
   // Scroll-reveal via Intersection Observer
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -37,66 +33,44 @@ export default function Home() {
       {/* ── Auth Error Banner ──────────────────────── */}
       <AuthErrorBanner />
 
-      {/* ── Navigation ────────────────────────────── */}
-      <nav className="fixed top-0 left-0 right-0 z-40 bg-background/60 backdrop-blur-xl border-b border-border">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          {/* Logo */}
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-foreground font-bold text-lg"
-            id="nav-logo"
-          >
-            <span className="text-2xl">🧛</span>
-            <span className="hidden sm:inline">{APP_NAME}</span>
-          </Link>
-
-          {/* Nav Links */}
-          <div className="hidden md:flex items-center gap-8">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-
-          {/* CTA / User */}
-          {user ? (
-            <Link
-              href="/dashboard"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-accent to-accent-orange text-white text-sm font-semibold btn-glow transition-all"
-              id="nav-cta"
-            >
-              <img
-                src={user.picture}
-                alt=""
-                className="w-5 h-5 rounded-full"
-              />
-              <span className="hidden sm:inline">Dashboard</span>
-            </Link>
-          ) : (
-            <button
-              onClick={signIn}
-              disabled={isLoading}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-accent to-accent-orange text-white text-sm font-semibold btn-glow transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
-              id="nav-cta"
-            >
-              <span className="hidden sm:inline">Get Started</span>
-              <span className="sm:hidden">Start</span>
-            </button>
-          )}
-        </div>
-      </nav>
-
       {/* ── Main Content ──────────────────────────── */}
       <main>
         <Hero />
         <Features />
         <HowItWorks />
         <PrivacyPledge />
+
+        {/* ── Resources ────────────────────────────── */}
+        <section className="py-16 px-4 sm:px-6 lg:px-8 reveal">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-bold text-foreground text-center mb-8">
+              Free Resources
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Link href="/guides"
+                className="glass-card rounded-2xl p-6 hover:bg-white/[0.04] transition-all group">
+                <span className="text-3xl mb-3 block">📖</span>
+                <h3 className="text-foreground font-bold text-lg mb-2 group-hover:text-accent transition-colors">
+                  Cancellation Guides
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Step-by-step instructions for 30+ services. We expose every dark pattern they use&nbsp;to&nbsp;trap&nbsp;you.
+                </p>
+              </Link>
+              <Link href="/wall-of-shame"
+                className="glass-card rounded-2xl p-6 hover:bg-white/[0.04] transition-all group">
+                <span className="text-3xl mb-3 block">🏴</span>
+                <h3 className="text-foreground font-bold text-lg mb-2 group-hover:text-accent transition-colors">
+                  Wall of Shame
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Which companies make it hardest to cancel? Ranked by difficulty, dark patterns, and shady&nbsp;tactics.
+                </p>
+              </Link>
+            </div>
+          </div>
+        </section>
+
         <CTA />
       </main>
 
@@ -108,6 +82,12 @@ export default function Home() {
             <span>© {new Date().getFullYear()} Leech Detector. All rights reserved.</span>
           </div>
           <div className="flex items-center gap-6 text-sm text-muted-foreground">
+            <Link href="/guides" className="hover:text-foreground transition-colors">
+              Guides
+            </Link>
+            <Link href="/wall-of-shame" className="hover:text-foreground transition-colors">
+              Wall of Shame
+            </Link>
             <Link href="/privacy" className="hover:text-foreground transition-colors">
               Privacy
             </Link>
@@ -118,12 +98,6 @@ export default function Home() {
               className="hover:text-foreground transition-colors"
             >
               GitHub
-            </a>
-            <a
-              href="mailto:hello@leechdetector.app"
-              className="hover:text-foreground transition-colors"
-            >
-              Contact
             </a>
           </div>
         </div>

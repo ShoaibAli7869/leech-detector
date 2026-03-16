@@ -6,6 +6,7 @@ import {
   useState,
   useCallback,
   useEffect,
+  useRef,
   type ReactNode,
 } from "react";
 
@@ -82,6 +83,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [error, setError] = useState<AuthError>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const pollTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // On mount: restore session (silently clear if expired)
   useEffect(() => {
@@ -110,6 +112,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
     clearSession();
     setError(null);
+    // Stop any active polling
+    if (pollTimerRef.current) {
+      clearInterval(pollTimerRef.current);
+      pollTimerRef.current = null;
+    }
+    setIsLoading(false);
   }, []);
 
   const signIn = useCallback(() => {
@@ -146,25 +154,39 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return; // Popup blocked — silent fail
     }
 
-    // Poll the popup for the redirect with the access token
-    const pollTimer = setInterval(() => {
-      try {
-        if (popup.closed) {
-          // User closed the popup — silent fail
-          clearInterval(pollTimer);
-          setIsLoading(false);
-          return;
-        }
+    // Poll the popup for the redirect with the access token.
+    // Google sets Cross-Origin-Opener-Policy, so popup.closed and
+    // popup.location may throw. We handle this gracefully.
+    let popupClosed = false;
 
-        // Check if popup has redirected back to our origin
+    const pollTimer = setInterval(() => {
+      // First, safely check if the popup was closed
+      try {
+        popupClosed = popup.closed;
+      } catch {
+        // COOP blocks access — we can't tell if it's closed.
+        // Keep polling; the origin check below will catch a redirect.
+      }
+
+      if (popupClosed) {
+        clearInterval(pollTimer);
+        pollTimerRef.current = null;
+        setIsLoading(false);
+        return;
+      }
+
+      // Then, check if popup has redirected back to our origin
+      try {
         if (popup.location.origin === window.location.origin) {
           const hash = popup.location.hash;
+          const search = popup.location.search;
           popup.close();
           clearInterval(pollTimer);
+          pollTimerRef.current = null;
 
           if (!hash) {
-            // No hash means something went wrong — check for error
-            const params = new URLSearchParams(popup.location.search);
+            // No hash — check for error in query params
+            const params = new URLSearchParams(search);
             const err = params.get("error");
             if (err === "access_denied") {
               setError("permission_denied");
@@ -218,14 +240,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             });
         }
       } catch {
-        // Cross-origin access will throw — this is expected while
-        // the popup is still on Google's domain. Just keep polling.
+        // Cross-origin access throws while popup is on Google's domain.
+        // This is expected — just keep polling.
       }
-    }, 200);
+    }, 300);
+
+    pollTimerRef.current = pollTimer;
 
     // Safety timeout — stop polling after 5 minutes
     setTimeout(() => {
       clearInterval(pollTimer);
+      if (pollTimerRef.current === pollTimer) {
+        pollTimerRef.current = null;
+      }
       setIsLoading(false);
     }, 300_000);
   }, []);
