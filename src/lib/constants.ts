@@ -20,49 +20,52 @@ export const TRUST_BADGES = [
 
 export const FEATURES = [
   {
-    icon: "🔍",
-    title: "Find Every Subscription",
+    title: "Instant Inbox Scan",
     description:
-      "Scans your email receipts to detect all active subscriptions, even ones you forgot about. Shows total monthly and yearly cost.",
+      "Revoke tears through your inbox in seconds — surfacing every subscription receipt, renewal notice, and forgotten trial buried in your email.",
+    tag: "DETECTION",
   },
   {
-    icon: "⚡",
-    title: "Cancel in Seconds",
+    title: "Real-Time Spending Breakdown",
     description:
-      "One-click cancellation links and step-by-step guides for every service. We rate how hard each company makes it to leave.",
+      "See exactly how much leaves your account every month, quarter, and year. No guessing. No surprises. Just hard numbers that hit you in the face.",
+    tag: "ANALYTICS",
   },
   {
-    icon: "⏰",
-    title: "Trial Expiry Alerts",
+    title: "Renewal Alerts Before They Strike",
     description:
-      "Get notified before free trials convert to paid. Never get surprise-charged again.",
+      "Get warned before a subscription auto-renews and silently drains your bank. Revoke catches renewals 3–7 days early so you can kill them first.",
+    tag: "ALERTS",
   },
   {
-    icon: "🚩",
-    title: "Dark Pattern Exposure",
+    title: "Wall of Shame",
     description:
-      "We flag price creep, zombie subscriptions, and shady cancellation tactics. See which companies are trying to trap you.",
+      "Every dead subscription you kept paying for — exposed. See the total damage, ranked by how much money each one burned while you weren't looking.",
+    tag: "INSIGHTS",
   },
 ] as const;
 
 export const STEPS = [
   {
     number: "01",
-    title: "Connect Your Gmail",
+    title: "Connect Your Inbox",
     description:
-      "Secure OAuth connection. We only request read-only access. We literally cannot modify or delete your emails.",
+      "One-click Gmail connect. We request read-only access to scan receipts — nothing else. No passwords. No bank links. No BS.",
+    tag: "CONNECT",
   },
   {
     number: "02",
-    title: "We Scan Locally",
+    title: "We Expose Everything",
     description:
-      "Our code runs in your browser. Your emails are processed on your device. Nothing is sent to our servers. Ever.",
+      "Revoke rips through your inbox locally — on your device — and surfaces every active, forgotten, and zombie subscription draining your wallet.",
+    tag: "SCAN",
   },
   {
     number: "03",
-    title: "See Your Subscription Map",
+    title: "Kill What's Bleeding You",
     description:
-      "Get a complete picture of what you're paying for, what you've forgotten, and what's about to charge you.",
+      "See the full damage. Get renewal warnings before they hit. Cancel directly or mark subscriptions for death. You're in control now.",
+    tag: "REVOKE",
   },
 ] as const;
 
@@ -79,7 +82,6 @@ export const API_SCOPES = [
   },
   {
     scope: "userinfo.profile",
-    reason:
-      "Display your name in the dashboard for a personalized experience.",
+    reason: "Display your name in the dashboard for a personalized experience.",
   },
 ] as const;

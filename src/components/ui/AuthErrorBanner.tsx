@@ -1,5 +1,6 @@
 "use client";
 
+import { ShieldAlert, WifiOff, X, AlertTriangle } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 
 /**
@@ -12,50 +13,56 @@ export default function AuthErrorBanner() {
 
   if (!error) return null;
 
-  const messages: Record<string, { title: string; body: string }> = {
+  const messages = {
     permission_denied: {
       title: "Gmail access is required",
       body: "Leech Detector needs read-only access to your Gmail to scan for subscription emails. We cannot modify or delete your emails — we only look at them. Your data stays in your browser and is never sent to our servers.",
+      icon: ShieldAlert,
     },
     network_error: {
       title: "Unable to connect to Google",
       body: "Check your internet connection and try again. If the problem persists, Google's servers may be temporarily unavailable.",
+      icon: WifiOff,
     },
   };
 
-  const msg = messages[error];
-  if (!msg) return null;
+  const defaultMsg = {
+    title: "Authentication Error",
+    body: "An unexpected error occurred during authentication. Please try again.",
+    icon: AlertTriangle,
+  };
+
+  const msg =
+    error in messages ? messages[error as keyof typeof messages] : defaultMsg;
+
+  const Icon = msg.icon;
 
   return (
-    <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-full max-w-lg px-4 animate-in">
-      <div className="glass-card rounded-2xl p-5 border border-accent/30 shadow-2xl shadow-accent/10">
-        <div className="flex items-start gap-3">
-          {/* Icon */}
-          <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-xl shrink-0 mt-0.5">
-            {error === "permission_denied" ? "🔒" : "🌐"}
-          </div>
-
-          {/* Content */}
-          <div className="flex-1 min-w-0">
-            <h4 className="text-foreground font-semibold text-sm mb-1">
-              {msg.title}
-            </h4>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              {msg.body}
-            </p>
-          </div>
-
-          {/* Dismiss */}
-          <button
-            onClick={clearError}
-            className="text-muted-foreground hover:text-foreground transition-colors p-1 shrink-0 cursor-pointer"
-            aria-label="Dismiss"
-          >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
+    <div className="fixed top-24 left-1/2 -translate-x-1/2 z-50 w-full max-w-lg px-4 animate-in fade-in slide-in-from-top-4 duration-300">
+      <div className="bg-background/95 backdrop-blur-md rounded-xl p-4 border border-red-500/20 shadow-xl shadow-red-500/5 ring-1 ring-red-500/10 flex items-start gap-4">
+        {/* Icon */}
+        <div className="p-2 rounded-lg bg-red-500/10 text-red-600 dark:text-red-400 shrink-0">
+          <Icon className="w-5 h-5" />
         </div>
+
+        {/* Content */}
+        <div className="flex-1 min-w-0 pt-0.5">
+          <h4 className="text-foreground font-semibold text-sm mb-1.5 leading-none">
+            {msg.title}
+          </h4>
+          <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed">
+            {msg.body}
+          </p>
+        </div>
+
+        {/* Dismiss */}
+        <button
+          onClick={clearError}
+          className="text-muted-foreground hover:text-foreground hover:bg-muted p-1.5 rounded-lg transition-colors shrink-0 -mr-1 -mt-1"
+          aria-label="Dismiss"
+        >
+          <X className="w-4 h-4" />
+        </button>
       </div>
     </div>
   );

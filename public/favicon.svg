@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Leech Detector icon">
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="#0a0a0a" />
+  <!-- Rounded tile -->
+  <rect x="48" y="48" width="416" height="416" rx="64" ry="64" fill="#ef4444" />
+  <!-- Inner subtle shadow for depth -->
+  <defs>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#000" flood-opacity="0.18" />
+    </filter>
+  </defs>
+  <g filter="url(#soft)">
+    <rect x="48" y="48" width="416" height="416" rx="64" ry="64" fill="#ef4444" opacity="0.98" />
+  </g>
+
+  <!-- Lettermark: L$ -->
+  <!-- Use a compact layout so it remains legible at favicon sizes -->
+  <text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle"
+        font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial"
+        font-weight="800"
+        font-size="200"
+        fill="#0a0a0a"
+        style="letter-spacing:-6px">
+    L$
+  </text>
+
+  <!-- Accessible description (fallback for some readers) -->
+  <title>Leech Detector</title>
+</svg>

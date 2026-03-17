@@ -1,166 +1,302 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { APP_NAME, API_SCOPES, GITHUB_URL, CONTACT_EMAIL } from "@/lib/constants";
+import {
+  ArrowLeft,
+  ShieldCheck,
+  Laptop,
+  Cloud,
+  Database,
+  Server,
+  Ban,
+  Lock,
+  EyeOff,
+  Trash2,
+} from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Privacy — How Leech Detector Protects Your Data",
+  description:
+    "Your email data never touches our servers. Learn exactly how Leech Detector keeps your data private.",
+  openGraph: {
+    title: "Privacy — How Leech Detector Protects Your Data",
+    description:
+      "Your email data never touches our servers. Learn exactly how Leech Detector keeps your data private.",
+    url: "https://leechdetector.com/privacy",
+    siteName: "Leech Detector",
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy — How Leech Detector Protects Your Data",
+    description:
+      "Your email data never touches our servers. Learn exactly how Leech Detector keeps your data private.",
+    images: ["/og-image.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-3xl mx-auto">
-        {/* Back link */}
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors text-sm mb-8"
-          id="privacy-back-link"
-        >
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-          </svg>
-          Back to Home
-        </Link>
-
-        {/* Header */}
-        <div className="mb-12">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-            Privacy &amp; <span className="gradient-text">Data Handling</span>
-          </h1>
-          <p className="text-muted-foreground text-lg">
-            A transparent, technical explanation of how {APP_NAME} handles your
-            data.
-          </p>
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+      <main className="mx-auto max-w-3xl px-6 py-12">
+        <div className="mb-8">
+          <Link
+            href="/"
+            className="group inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            aria-label="Back to Home"
+          >
+            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
+            Back to Home
+          </Link>
         </div>
 
-        {/* Content */}
-        <div className="space-y-12">
-          {/* How Data Flows */}
-          <section>
-            <h2 className="text-2xl font-semibold mb-4">How Data Flows</h2>
-            <div className="glass-card rounded-2xl p-6 space-y-4 text-muted-foreground leading-relaxed">
-              <p>
-                When you use {APP_NAME}, the following happens:
-              </p>
-              <ol className="list-decimal list-inside space-y-3 ml-2">
-                <li>
-                  <strong className="text-foreground">You visit our website.</strong>{" "}
-                  Our server sends the application&apos;s HTML, CSS, and JavaScript to
-                  your browser. This is identical to how every website works.
-                </li>
-                <li>
-                  <strong className="text-foreground">You click &quot;Connect Gmail.&quot;</strong>{" "}
-                  Your browser opens Google&apos;s OAuth consent screen. You grant
-                  read-only access to your Gmail. The OAuth token is stored in your
-                  browser&apos;s memory — it is never sent to our server.
-                </li>
-                <li>
-                  <strong className="text-foreground">The scan runs in your browser.</strong>{" "}
-                  JavaScript code running in your browser makes API calls directly
-                  to Google&apos;s Gmail API. The requests go from your browser to
-                  Google&apos;s servers and back. Our servers are not involved.
-                </li>
-                <li>
-                  <strong className="text-foreground">Results are displayed locally.</strong>{" "}
-                  The subscription data extracted from your emails is processed and
-                  displayed entirely within your browser. Nothing is transmitted
-                  anywhere.
-                </li>
-                <li>
-                  <strong className="text-foreground">You close the tab, data disappears.</strong>{" "}
-                  Unless you choose to save locally, all data is discarded when you
-                  close the browser tab. We use no cookies, no localStorage
-                  persistence, and no tracking pixels.
-                </li>
-              </ol>
+        <article className="prose prose-slate dark:prose-invert sm:prose-lg max-w-none">
+          <div className="flex items-center gap-3 mb-6 not-prose">
+            <div className="p-3 rounded-2xl bg-green-500/10 text-green-600 dark:text-green-400">
+              <ShieldCheck className="h-8 w-8" />
             </div>
-          </section>
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground m-0">
+              How Your Data Is Protected
+            </h1>
+          </div>
 
-          {/* API Scopes */}
-          <section>
-            <h2 className="text-2xl font-semibold mb-4">
-              API Scopes Requested
-            </h2>
-            <div className="space-y-4">
-              {API_SCOPES.map((scope) => (
-                <div
-                  key={scope.scope}
-                  className="glass-card rounded-2xl p-6"
-                >
-                  <div className="flex items-start gap-4">
-                    <code className="text-accent text-sm bg-accent/10 px-3 py-1 rounded-lg font-mono whitespace-nowrap">
-                      {scope.scope}
-                    </code>
-                    <p className="text-muted-foreground leading-relaxed">
-                      {scope.reason}
-                    </p>
+          <p className="lead text-xl text-muted-foreground">
+            We built Leech Detector with a simple promise:{" "}
+            <strong className="text-foreground">
+              Your data is yours, not ours.
+            </strong>
+          </p>
+
+          <h2>The Short Version</h2>
+          <ul className="list-none pl-0 space-y-4">
+            <li className="flex gap-3">
+              <Lock className="h-6 w-6 shrink-0 text-green-500 mt-1" />
+              <span>
+                Your emails and subscription data <strong>never</strong> leave
+                your browser. We don&apos;t store or access anything on our
+                servers.
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <EyeOff className="h-6 w-6 shrink-0 text-blue-500 mt-1" />
+              <span>
+                We only read your Gmail for billing-related emails. We cannot
+                send emails, delete them, or change your settings.
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <Laptop className="h-6 w-6 shrink-0 text-purple-500 mt-1" />
+              <span>
+                All processing happens locally on your device—just like a
+                calculator app running on your phone.
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <Trash2 className="h-6 w-6 shrink-0 text-red-500 mt-1" />
+              <span>
+                You can delete everything instantly. Our code is open-source so
+                you can verify exactly what it does.
+              </span>
+            </li>
+          </ul>
+
+          <h2>How Data Flows</h2>
+          <p>
+            When you click &quot;Connect Gmail,&quot; your browser opens a
+            secure window to Google, where you approve read-only access to your
+            inbox. During a scan, the app searches your emails right in your
+            browser, pulling only the data it needs from Google&apos;s servers.
+            Think of it like downloading a webpage—it runs on your computer, not
+            ours.
+          </p>
+
+          <div className="my-10 not-prose">
+            <div className="bg-card border border-border rounded-xl p-8 shadow-sm">
+              <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-8 text-center">
+                Data Architecture
+              </h3>
+
+              <div className="flex flex-col items-center gap-8">
+                {/* Top Row: Browser <-> Google */}
+                <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-12 w-full justify-center">
+                  <div className="flex flex-col items-center gap-3">
+                    <div className="h-16 w-16 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400">
+                      <Laptop className="h-8 w-8" />
+                    </div>
+                    <div className="text-center">
+                      <div className="font-semibold text-foreground">
+                        Your Browser
+                      </div>
+                      <div className="text-xs text-muted-foreground">
+                        App runs here
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col items-center gap-1 text-muted-foreground/50">
+                    <div className="flex gap-1">
+                      <span className="h-1.5 w-1.5 rounded-full bg-current animate-pulse" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-current animate-pulse delay-75" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-current animate-pulse delay-150" />
+                    </div>
+                    <div className="text-[10px] uppercase font-bold tracking-widest">
+                      Secure API
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col items-center gap-3">
+                    <div className="h-16 w-16 rounded-2xl bg-red-500/10 flex items-center justify-center text-red-600 dark:text-red-400">
+                      <Cloud className="h-8 w-8" />
+                    </div>
+                    <div className="text-center">
+                      <div className="font-semibold text-foreground">
+                        Google Gmail
+                      </div>
+                      <div className="text-xs text-muted-foreground">
+                        Data source
+                      </div>
+                    </div>
                   </div>
                 </div>
-              ))}
-            </div>
-          </section>
 
-          {/* What We Don't Do */}
-          <section>
-            <h2 className="text-2xl font-semibold mb-4">
-              What We <span className="gradient-text">Don&apos;t</span> Do
-            </h2>
-            <div className="glass-card rounded-2xl p-6">
-              <ul className="space-y-3 text-muted-foreground">
-                {[
-                  "We don't store your emails or email content on any server",
-                  "We don't use third-party analytics (no Google Analytics, no Mixpanel, no Segment)",
-                  "We don't use tracking pixels or fingerprinting",
-                  "We don't sell, share, or transmit your data to third parties",
-                  "We don't use Plaid or connect to your bank account",
-                  "We don't require account creation — there are no accounts",
-                  "We don't set cookies (except what's technically required by OAuth)",
-                  "We don't have a database with user data — there's nothing to breach",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <span className="text-accent mt-0.5">✕</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
+                {/* Arrow Down */}
+                <div className="text-muted-foreground/30">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M12 5v14" />
+                    <path d="m19 12-7 7-7-7" />
+                  </svg>
+                </div>
 
-          {/* Open Source */}
-          <section>
-            <h2 className="text-2xl font-semibold mb-4">Open Source</h2>
-            <div className="glass-card rounded-2xl p-6 text-muted-foreground leading-relaxed">
-              <p className="mb-4">
-                {APP_NAME} is open source. You can audit every line of code to
-                verify our privacy claims. We believe transparency is the only
-                real proof of privacy.
-              </p>
-              <a
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-accent hover:text-accent-hover transition-colors font-medium"
-              >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                </svg>
-                View on GitHub
-              </a>
-            </div>
-          </section>
+                {/* Middle: Local Storage */}
+                <div className="flex flex-col items-center gap-3 p-4 rounded-xl bg-accent/5 border border-accent/20 w-full max-w-xs">
+                  <div className="h-12 w-12 rounded-xl bg-accent/10 flex items-center justify-center text-accent">
+                    <Database className="h-6 w-6" />
+                  </div>
+                  <div className="text-center">
+                    <div className="font-semibold text-foreground">
+                      IndexedDB (Local Storage)
+                    </div>
+                    <div className="text-xs text-muted-foreground">
+                      Where your receipts live
+                    </div>
+                  </div>
+                </div>
 
-          {/* Contact */}
-          <section>
-            <h2 className="text-2xl font-semibold mb-4">Contact</h2>
-            <div className="glass-card rounded-2xl p-6 text-muted-foreground leading-relaxed">
-              <p>
-                Questions about our privacy practices? Reach out at{" "}
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="text-accent hover:text-accent-hover transition-colors"
-                >
-                  {CONTACT_EMAIL}
-                </a>
-              </p>
+                {/* Bottom: Our Servers (Blocked) */}
+                <div className="relative mt-4 w-full max-w-xs opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                  <div className="absolute inset-0 flex items-center justify-center z-10">
+                    <div className="bg-background rounded-full p-1">
+                      <Ban className="h-12 w-12 text-red-500" />
+                    </div>
+                  </div>
+                  <div className="flex flex-col items-center gap-3 p-4 rounded-xl border border-dashed border-border w-full">
+                    <div className="h-12 w-12 rounded-xl bg-muted flex items-center justify-center text-muted-foreground">
+                      <Server className="h-6 w-6" />
+                    </div>
+                    <div className="text-center">
+                      <div className="font-semibold text-muted-foreground">
+                        Our Servers
+                      </div>
+                      <div className="text-xs text-muted-foreground/70">
+                        No access. No storage.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-          </section>
-        </div>
-      </div>
+          </div>
+
+          <h2>What We Access</h2>
+          <p>
+            We ask Google for <strong>read-only permission</strong> to your
+            Gmail. This token allows us to look at your emails but never send,
+            delete, or modify them.
+          </p>
+          <p>
+            The scanner filters strictly for emails related to billing,
+            receipts, and subscriptions—like &quot;invoice,&quot; &quot;payment
+            confirmation,&quot; or &quot;trial ending.&quot; It ignores
+            everything else. We don&apos;t see your personal conversations,
+            photos, or attachments.
+          </p>
+
+          <h2>Where Your Data Lives</h2>
+          <p>
+            All extracted subscription details are stored in{" "}
+            <strong>IndexedDB</strong>, a database built into your browser. Your
+            Gmail access token is kept in <strong>SessionStorage</strong>, which
+            is wiped automatically when you close the tab.
+          </p>
+          <p>
+            Because we don&apos;t have a backend database for user data, your
+            information physically resides on your device.
+          </p>
+
+          <h2>How to Verify Our Claims</h2>
+          <p>
+            Don&apos;t just take our word for it. Open your browser&apos;s
+            DevTools (right-click and select &quot;Inspect&quot;), go to the{" "}
+            <strong>Network</strong> tab, and run a scan. You will see requests
+            going to <code>googleapis.com</code>, but <strong>never</strong> to
+            our own domain for data collection.
+          </p>
+          <p>
+            Our entire codebase is also open-source on GitHub. You (or a
+            technical friend) can review every line of code to confirm there are
+            no hidden data leaks.
+          </p>
+
+          <h2>How to Delete Your Data</h2>
+          <p>
+            Click &quot;Clear All Local Data&quot; in the Settings page to wipe
+            IndexedDB and LocalStorage instantly. To revoke our access entirely,
+            visit{" "}
+            <a
+              href="https://myaccount.google.com/permissions"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Google Account Permissions
+            </a>{" "}
+            and remove Leech Detector.
+          </p>
+
+          <h2>Contact & Reporting</h2>
+          <p>
+            For privacy questions, email us at{" "}
+            <a
+              href="mailto:privacy@leechdetector.com"
+              className="text-accent no-underline hover:underline"
+            >
+              privacy@leechdetector.com
+            </a>
+            . If you spot a security vulnerability, please report it on our{" "}
+            <a
+              href="https://github.com/leech-detector/leech-detector"
+              target="_blank"
+              rel="noreferrer"
+              className="text-accent no-underline hover:underline"
+            >
+              GitHub repository
+            </a>
+            .
+          </p>
+        </article>
+      </main>
     </div>
   );
 }

@@ -2,9 +2,14 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useAuth } from "@/lib/auth-context";
-import { scanForSubscriptions, type ScanProgress, type ScanResult } from "@/lib/email-scanner";
+import {
+  scanForSubscriptions,
+  type ScanProgress,
+  type ScanResult,
+} from "@/lib/email-scanner";
 import { getLastScanInfo } from "@/lib/email-db";
 import { GmailApiError } from "@/lib/gmail-api";
+import { AlertTriangle, CheckCircle2, RotateCcw, Search } from "lucide-react";
 
 interface ScanButtonProps {
   onScanComplete: (result: ScanResult) => void;
@@ -12,17 +17,24 @@ interface ScanButtonProps {
 
 export default function ScanButton({ onScanComplete }: ScanButtonProps) {
   const { user, signOut, signIn } = useAuth();
-  const [state, setState] = useState<"idle" | "scanning" | "complete" | "error">("idle");
+  const [state, setState] = useState<
+    "idle" | "scanning" | "complete" | "error"
+  >("idle");
   const [progress, setProgress] = useState<ScanProgress | null>(null);
   const [result, setResult] = useState<ScanResult | null>(null);
   const [errorMsg, setErrorMsg] = useState("");
-  const [lastScan, setLastScan] = useState<{ date: string; count: number } | null>(null);
+  const [lastScan, setLastScan] = useState<{
+    date: string;
+    count: number;
+  } | null>(null);
   const [needsReconnect, setNeedsReconnect] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
 
   // Load last scan info on mount
   useEffect(() => {
-    getLastScanInfo().then(setLastScan).catch(() => {});
+    getLastScanInfo()
+      .then(setLastScan)
+      .catch(() => {});
   }, []);
 
   // Cancel scan if user logs out mid-scan
@@ -50,13 +62,16 @@ export default function ScanButton({ onScanComplete }: ScanButtonProps) {
       const scanResult = await scanForSubscriptions(
         user.accessToken,
         (p) => setProgress(p),
-        controller.signal
+        controller.signal,
       );
 
       if (!controller.signal.aborted) {
         setResult(scanResult);
         setState("complete");
-        setLastScan({ date: scanResult.scanDate, count: scanResult.totalFound });
+        setLastScan({
+          date: scanResult.scanDate,
+          count: scanResult.totalFound,
+        });
         onScanComplete(scanResult);
       }
     } catch (err) {
@@ -121,20 +136,22 @@ export default function ScanButton({ onScanComplete }: ScanButtonProps) {
       {/* ── Idle State ───────────────────────────── */}
       {state === "idle" && (
         <div className="text-center">
-          <div className="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-2xl mx-auto mb-4">
-            🔍
+          <div className="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-2xl mx-auto mb-4 text-accent">
+            <Search className="w-7 h-7" />
           </div>
 
           {lastScan ? (
             <>
               <p className="text-muted-foreground text-sm mb-1">
-                Last scanned: {formatDate(lastScan.date)} — {lastScan.count} emails found
+                Last scanned: {formatDate(lastScan.date)} — {lastScan.count}{" "}
+                emails found
               </p>
               <h3 className="text-xl font-semibold text-foreground mb-2">
                 Scan Again?
               </h3>
               <p className="text-muted-foreground text-sm mb-6 max-w-md mx-auto">
-                Run a fresh scan to find any new subscription emails since your last scan.
+                Run a fresh scan to find any new subscription emails since your
+                last scan.
               </p>
             </>
           ) : (
@@ -143,8 +160,8 @@ export default function ScanButton({ onScanComplete }: ScanButtonProps) {
                 Scan My Email
               </h3>
               <p className="text-muted-foreground text-sm mb-6 max-w-md mx-auto">
-                We&apos;ll search your last 12 months of email for subscription receipts,
-                billing notifications, and trial alerts.
+                We&apos;ll search your last 12 months of email for subscription
+                receipts, billing notifications, and trial alerts.
               </p>
             </>
           )}
@@ -154,9 +171,11 @@ export default function ScanButton({ onScanComplete }: ScanButtonProps) {
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-accent to-accent-orange text-white font-semibold btn-glow transition-all cursor-pointer"
             id="scan-btn"
           >
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
+            {lastScan ? (
+              <RotateCcw className="w-5 h-5" />
+            ) : (
+              <Search className="w-5 h-5" />
+            )}
             {lastScan ? "Scan Again" : "Start Scan"}
           </button>
         </div>
@@ -188,8 +207,10 @@ export default function ScanButton({ onScanComplete }: ScanButtonProps) {
                   Searching: {progress.currentQuery}
                 </p>
                 <p className="text-muted-foreground">
-                  Query {progress.queriesCompleted + 1} of {progress.totalQueries}
-                  {progress.emailsFound > 0 && ` — Found ${progress.emailsFound} emails so far`}
+                  Query {progress.queriesCompleted + 1} of{" "}
+                  {progress.totalQueries}
+                  {progress.emailsFound > 0 &&
+                    ` — Found ${progress.emailsFound} emails so far`}
                 </p>
               </>
             )}
@@ -199,7 +220,8 @@ export default function ScanButton({ onScanComplete }: ScanButtonProps) {
                   Downloading email content...
                 </p>
                 <p className="text-muted-foreground">
-                  Fetching {progress.emailsFetched} of {progress.emailsTotal} emails
+                  Fetching {progress.emailsFetched} of {progress.emailsTotal}{" "}
+                  emails
                 </p>
               </>
             )}
@@ -210,26 +232,33 @@ export default function ScanButton({ onScanComplete }: ScanButtonProps) {
       {/* ── Complete State ───────────────────────── */}
       {state === "complete" && result && (
         <div className="text-center">
-          <div className="w-14 h-14 rounded-2xl bg-green-500/10 border border-green-500/20 flex items-center justify-center text-2xl mx-auto mb-4">
-            ✓
+          <div className="w-14 h-14 rounded-2xl bg-green-500/10 border border-green-500/20 flex items-center justify-center text-2xl mx-auto mb-4 text-green-500">
+            <CheckCircle2 className="w-7 h-7" />
           </div>
           <h3 className="text-xl font-semibold text-foreground mb-2">
             Scan Complete!
           </h3>
           <p className="text-muted-foreground text-sm mb-1">
-            Found <span className="text-foreground font-medium">{result.totalFound}</span> subscription-related
-            emails in <span className="text-foreground font-medium">{formatDuration(result.scanDurationMs)}</span>
+            Found{" "}
+            <span className="text-foreground font-medium">
+              {result.totalFound}
+            </span>{" "}
+            subscription-related emails in{" "}
+            <span className="text-foreground font-medium">
+              {formatDuration(result.scanDurationMs)}
+            </span>
           </p>
           {result.skipped > 0 && (
             <p className="text-muted text-xs mb-4">
-              {result.skipped} email{result.skipped > 1 ? "s" : ""} couldn&apos;t be loaded
+              {result.skipped} email{result.skipped > 1 ? "s" : ""}{" "}
+              couldn&apos;t be loaded
             </p>
           )}
           <button
             onClick={() => setState("idle")}
-            className="text-accent hover:text-accent-hover text-sm font-medium transition-colors mt-2 cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-accent hover:text-accent-hover text-sm font-medium transition-colors mt-2 cursor-pointer"
           >
-            Scan again
+            <RotateCcw className="w-3.5 h-3.5" /> Scan again
           </button>
         </div>
       )}
@@ -237,15 +266,13 @@ export default function ScanButton({ onScanComplete }: ScanButtonProps) {
       {/* ── Error State ──────────────────────────── */}
       {state === "error" && (
         <div className="text-center">
-          <div className="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-2xl mx-auto mb-4">
-            ⚠️
+          <div className="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-2xl mx-auto mb-4 text-accent">
+            <AlertTriangle className="w-7 h-7" />
           </div>
           <h3 className="text-xl font-semibold text-foreground mb-2">
             Scan Failed
           </h3>
-          <p className="text-muted-foreground text-sm mb-4">
-            {errorMsg}
-          </p>
+          <p className="text-muted-foreground text-sm mb-4">{errorMsg}</p>
           {needsReconnect ? (
             <button
               onClick={handleReconnect}
